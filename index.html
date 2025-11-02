@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NeoNotes — Futuristic Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="futuristic">
+  <header class="topbar">
+    <div class="brand">🌌 NeoNotes</div>
+    <div class="controls">
+      <input id="searchInput" class="search" placeholder="Search notes (press /)" />
+      <select id="themeSelect" title="Theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="futuristic" selected>Futuristic</option>
+      </select>
+      <button id="exportBtn" title="Export notes">Export</button>
+      <input id="importFile" type="file" accept=".json" style="display:none"/>
+      <button id="importBtn" title="Import notes">Import</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="statsBar" class="stats">
+      <div id="noteCount">Notes: 0</div>
+      <div id="pinnedCount">Pinned: 0</div>
+    </section>
+
+    <section id="notesGrid" class="grid"></section>
+  </main>
+
+  <!-- Floating new note button -->
+  <button id="newNoteBtn" class="fab" title="New note (N)">+</button>
+
+  <!-- Modal for create/edit note -->
+  <div id="noteModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <header class="modal-header">
+        <h3 id="modalTitle">New Note</h3>
+        <button id="closeModal">&times;</button>
+      </header>
+
+      <div class="modal-body">
+        <label>Title
+          <input id="noteTitle" maxlength="120" placeholder="Headline..." />
+        </label>
+
+        <label>Content
+          <textarea id="noteContent" placeholder="Write your note..."></textarea>
+        </label>
+
+        <label>Date & Time
+          <input id="noteDatetime" type="datetime-local" />
+          <button id="nowBtn" class="tiny">Use Now</button>
+        </label>
+
+        <label>Image (optional)
+          <input id="noteImage" type="file" accept="image/*" />
+          <div id="imagePreview" class="thumb hidden"></div>
+          <button id="removeImage" class="tiny hidden">Remove Image</button>
+        </label>
+
+        <label>Password (optional)
+          <input id="notePassword" type="password" placeholder="Lock this note (remember password)"/>
+          <small>Keep password safe — there is no server-side recovery.</small>
+        </label>
+
+        <div class="modal-actions">
+          <button id="saveNoteBtn" class="primary">Save</button>
+          <button id="encryptNoteBtn">Encrypt & Save</button>
+          <button id="cancelBtn" class="ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple confirm for delete -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-panel small">
+      <p id="confirmText">Are you sure?</p>
+      <div style="text-align:right;">
+        <button id="confirmNo" class="ghost">No</button>
+        <button id="confirmYes" class="primary">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
